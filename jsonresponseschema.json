@@ -1,0 +1,144 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "Status": {
+      "type": "string",
+      "enum": [
+        "Not started",
+        "Under review",
+        "Completed",
+        "Rejected",
+        "Approved",
+        "Conditional"
+      ],
+      "description": "Default Not started unless clearly decided."
+    },
+    "Deal Name": { "type": "string" },
+    "Platform": {
+      "type": "string",
+      "enum": [
+        "Empire Flippers",
+        "Flippa",
+        "Acquire",
+        "MicroAcquire",
+        "FE International",
+        "Motion Invest",
+        "Quiet Light",
+        "Website Closers",
+        "Other"
+      ]
+    },
+    "URL": { "type": "string", "format": "uri" },
+
+    "Business Model/Type": {
+      "type": "string",
+      "enum": [
+        "SaaS (Software)",
+        "E-Commerce",
+        "Content Site",
+        "Blog",
+        "Affiliate Site",
+        "Marketplace",
+        "Newsletter / Media",
+        "Service Business",
+        "Online Course / Info Product",
+        "Mobile App",
+        "Web App",
+        "Domain Only",
+        "Template Store",
+        "Lead Gen Site",
+        "Directory",
+        "Plugin / Extension",
+        "Digital Download Store",
+        "Pre-revenue",
+        "Revenue Generating",
+        "Turnaround"
+      ]
+    },
+    "Niche": {
+      "type": "string",
+      "enum": [
+        "Personal Finance",
+        "Health & Wellness",
+        "Parenting & Family",
+        "Pets",
+        "Fitness & Weight Loss",
+        "Travel",
+        "Food & Recipes",
+        "Education & eLearning",
+        "DIY & Crafts",
+        "Beauty & Skincare",
+        "Home & Garden",
+        "AI & Automation",
+        "Crypto / Web3",
+        "Remote Work / Freelance",
+        "Green Living / Sustainability",
+        "Mental Health & Mindfulness",
+        "Productivity / Time Management",
+        "Digital Noman /Lifestyle",
+        "Spirituality /Religion / Conciousness",
+        "Tech Reviews & Gadgets",
+        "Language Learning",
+        "Gaming",
+        "Self-Improvement"
+      ]
+    },
+
+    "Asking Price": { "type": ["number", "string"], "description": "Numbers only. If unknown, empty string." },
+    "Acquisition Price": { "type": ["number", "string"] },
+    "Projected Sale Price": { "type": ["number", "string"] },
+
+    "Monthly Revenue": { "type": ["number", "string"] },
+    "Monthly Expenses": { "type": ["number", "string"] },
+    "Monthly Profit": { "type": ["number", "string"] },
+
+    "Monetization": {
+      "type": "string",
+      "enum": [
+        "Product sales",
+        "Recurring",
+        "Content",
+        "Service-based",
+        "Marketplace",
+        "Other",
+        "Product sales, Marketplace"
+      ]
+    },
+    "Monthly Traffic": { "type": ["integer", "string"] },
+    "Email List Size": { "type": ["integer", "string"] },
+    "Subscriber/Members Size": { "type": ["integer", "string"] },
+    "Tech Stack": { "type": "string" },
+
+    "Support/Training Included?": {
+      "type": "string",
+      "enum": ["Yes", "No", "Limited - see notes"]
+    },
+    "Owner Hours/Week": { "type": ["number", "string"] },
+
+    "Growth Trend": {
+      "type": "string",
+      "enum": ["📈 Increasing", "➡️ Stable", "📉 Decrease"]
+    },
+    "Risk Tags": {
+      "type": "string",
+      "enum": ["Low", "Medium", "High"]
+    },
+    "Tags": { "type": "string" },
+
+    "Market Monthly Multiple Range": {
+      "type": "string",
+      "pattern": "^\\s*\\d+(\\.\\d+)?x\\s*–\\s*\\d+(\\.\\d+)?x\\s*$",
+      "description": "Format exactly: 26.3x – 26.3x (use en dash)."
+    },
+    "Market Annual Multiple Range": {
+      "type": "string",
+      "pattern": "^\\s*\\d+(\\.\\d+)?x\\s*–\\s*\\d+(\\.\\d+)?x\\s*$",
+      "description": "Format exactly: 315.6x – 315.6x (use en dash)."
+    },
+
+    "Notes/Comments": { "type": "string", "description": "Include start date/age if available." }
+  },
+
+  "required": ["Status", "Deal Name", "Platform", "URL"]
+}
